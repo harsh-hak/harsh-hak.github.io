@@ -10,7 +10,7 @@ export const resumeData = {
     topmate: "harsh_cyber",
     substack: "harshkanojia"
   },
-  summary: "Results-driven Cyber Security Researcher and AI Security Enthusiast with hands-on experience in penetration testing, security automation, and AI-driven cybersecurity solutions. Experienced in developing and evaluating Large Language Models (LLMs) and Small Language Models (SLMs) for cybersecurity applications, including intelligent security automation and AI-assisted threat analysis. Skilled in vulnerability assessment, SOC operations, secure system design, and Python development, with a strong passion for offensive security, cybersecurity research, and building practical AI-powered defense solutions.",
+  summary: "Results-driven Cyber Security Researcher and AI Security Enthusiast with hands-on experience in penetration testing, security automation, and AI-driven cybersecurity solutions. Experienced in developing and evaluating Large Language Models (LLMs) and Small Language Models (SLMs) for cybersecurity applications, including benchmarks, security evaluation, and evaluations of agentic systems, intelligent security automation, and AI-assisted threat analysis. Skilled in vulnerability assessment, SOC operations, secure system design, and Python development, with a strong passion for offensive security, cybersecurity research, and building practical AI-powered defense solutions.",
   experience: [
     {
       role: "Research Assistant – AI in Education & AI Safety",

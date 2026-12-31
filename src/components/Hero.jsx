@@ -29,7 +29,7 @@ const SubstackIcon = () => (
 
 const Hero = () => {
     const interests = [
-        'AI Security & LLM Safety',
+        'AI Security, LLM Safety, Security Evaluation & Agentic Systems',
         'Penetration Testing, Red Teaming & Offensive Security (incl. CTF)',
         'Security Automation & Threat Detection'
     ];
