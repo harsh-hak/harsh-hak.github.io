@@ -9,7 +9,7 @@ const Blog = () => {
     const [loading, setLoading] = useState(true);
 
     const getOptimizedImageUrl = (url) => {
-        if (!url) return 'https://via.placeholder.com/640x360/000000/f5332c?text=NO_IMAGE_FOUND';
+        if (!url) return '/og-image.jpg';
         // Optimize sizes to reduce file sizes
         return url.replace('width=1000', 'width=600');
     };
@@ -102,7 +102,7 @@ const Blog = () => {
         <section id="blog" className="container blog-container">
             <FadeInSection>
                 <h2 className="section-title">
-                    <span style={{ color: 'var(--primary)' }}>//</span> LATEST_INTEL
+                    ARTICLES
                 </h2>
 
                 {loading ? (
@@ -160,7 +160,7 @@ const Blog = () => {
                     <a href="https://dev.to/harsh_hak" target="_blank" rel="noopener noreferrer" className="view-all-btn">
                         VIEW_ALL_ARTICLES_ON_DEV.TO &rarr;
                     </a>
-                    <a href="https://harshkanojia.substack.com/" target="_blank" rel="noopener noreferrer" className="view-all-btn" style={{ background: 'var(--primary)', color: 'black' }}>
+                    <a href="https://harshkanojia.substack.com/" target="_blank" rel="noopener noreferrer" className="view-all-btn" style={{ background: '#111827', color: '#fff', borderColor: '#111827' }}>
                         SUBSCRIBE_TO_SUBSTACK &rarr;
                     </a>
                 </div>

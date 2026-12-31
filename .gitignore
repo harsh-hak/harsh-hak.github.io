@@ -55,6 +55,7 @@ desktop.ini
 
 # AI IDEs & Agent Tooling
 .agent/
+.agents/
 .claude/
 .codex/
 .cursor/
@@ -62,3 +63,4 @@ desktop.ini
 .gemini/
 .playwright-mcp/
 *.local.json
+skills-lock.json

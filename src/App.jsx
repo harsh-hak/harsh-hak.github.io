@@ -1,10 +1,6 @@
 import React from 'react';
-import MatrixBackground from './components/MatrixBackground';
-import BackToTop from './components/BackToTop';
 import Navbar from './components/Navbar';
-import SEO from './components/SEO';
 import Hero from './components/Hero';
-import About from './components/About';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
@@ -13,6 +9,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import { resumeData } from './data';
 
 // Lazy Load heavy components
+const Education = React.lazy(() => import('./components/Education'));
 const Projects = React.lazy(() => import('./components/Projects'));
 const ResearchPublications = React.lazy(() => import('./components/ResearchPublications'));
 const Certifications = React.lazy(() => import('./components/Certifications'));
@@ -23,83 +20,36 @@ const Blog = React.lazy(() => import('./components/Blog'));
 function App() {
   return (
     <>
-      <SEO
-        title="Harsh Kanojia - AI & Cybersecurity Researcher"
-        description="Harsh Kanojia is an AI & Cybersecurity Researcher specializing in threat detection, digital forensics, and secure development. Explore my portfolio to see my security research and tools."
-        keywords="Harsh Kanojia, Cyber Security Researcher, Malware Analyst, Information Security, Penetration Testing, Digital Forensics, Python, Network Security"
-      />
-      {/* Background Effects */}
-      <MatrixBackground />
-      <BackToTop />
-
-      {/* Navigation */}
       <Navbar />
 
-      {/* Main Content */}
-      <main className="main-content main-layout">
+      <main className="page-shell">
         <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <ErrorBoundary>
-          <React.Suspense fallback={<div className="terminal-loader">LOADING_DATA...</div>}>
-            <Community />
-          </React.Suspense>
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <React.Suspense fallback={<div className="terminal-loader">LOADING_DATA...</div>}>
-            <Projects />
-            <ResearchPublications />
-            <Certifications />
-            <GithubStats />
-            <Blog />
-          </React.Suspense>
-        </ErrorBoundary>
+        <React.Suspense fallback={<div className="section-loading">Loading...</div>}>
+          <ErrorBoundary><Experience /></ErrorBoundary>
+          <ErrorBoundary><Education /></ErrorBoundary>
+          <ErrorBoundary><Projects /></ErrorBoundary>
+          <ErrorBoundary><ResearchPublications /></ErrorBoundary>
+          <ErrorBoundary><Certifications /></ErrorBoundary>
+          <ErrorBoundary><Community /></ErrorBoundary>
+          <ErrorBoundary><Blog /></ErrorBoundary>
+          <ErrorBoundary><Skills /></ErrorBoundary>
+          <ErrorBoundary><GithubStats /></ErrorBoundary>
+        </React.Suspense>
         <Contact />
       </main>
 
-
-      {/* Footer */}
-      <footer className="footer">
-        <div className="footer-content">
-
-          {/* Brand Column */}
-          <div className="footer-col">
-            <h3>Harsh Kanojia</h3>
-            <p style={{ color: '#888', lineHeight: '1.6' }}>
-              AI & Cybersecurity Researcher.<br />
-              Securing the digital frontier, one exploit at a time.
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div className="footer-col">
-            <h3>Navigation</h3>
-            <div className="footer-links">
-              <a href="#hero" className="footer-link">Home</a>
-              <a href="#about" className="footer-link">About</a>
-              <a href="#projects" className="footer-link">Projects</a>
-              <a href="#blog" className="footer-link">Blog</a>
-            </div>
-          </div>
-
-          {/* Connect */}
-          <div className="footer-col">
-            <h3>Connect</h3>
-            <div className="footer-links">
-              <a href={`https://linkedin.com/in/${resumeData.contact.linkedin}`} target="_blank" rel="noreferrer" className="footer-link">LinkedIn</a>
-              <a href={`https://github.com/${resumeData.contact.github}`} target="_blank" rel="noreferrer" className="footer-link">GitHub</a>
-              <a href={`mailto:${resumeData.contact.email}`} className="footer-link">Email</a>
-              <a href={`https://topmate.io/${resumeData.contact.topmate}`} target="_blank" rel="noreferrer" className="footer-link">Topmate</a>
-              <a href={`https://${resumeData.contact.substack}.substack.com/`} target="_blank" rel="noreferrer" className="footer-link">Substack</a>
-            </div>
-          </div>
-        </div>
-
-        <div className="footer-bottom">
+      <footer className="site-footer">
+        <div className="site-footer-inner">
           <p className="footer-text">
-            © {new Date().getFullYear()} HARSH_KANOJIA. ALL RIGHTS RESERVED.
+            &copy; {new Date().getFullYear()} Harsh Kanojia. Built locally.
           </p>
+          <div className="footer-links-inline">
+            <a href={`https://linkedin.com/in/${resumeData.contact.linkedin}`} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href={`https://github.com/${resumeData.contact.github}`} target="_blank" rel="noreferrer">GitHub</a>
+            <a href={`mailto:${resumeData.contact.email}`}>Email</a>
+            <a href={`https://topmate.io/${resumeData.contact.topmate}`} target="_blank" rel="noreferrer">Topmate</a>
+            <a href={`https://${resumeData.contact.substack}.substack.com/`} target="_blank" rel="noreferrer">Substack</a>
+          </div>
           <ErrorBoundary>
             <VisitorCounter />
           </ErrorBoundary>

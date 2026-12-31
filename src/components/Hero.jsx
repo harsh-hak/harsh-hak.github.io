@@ -1,103 +1,144 @@
-import React, { useState, useEffect } from 'react';
-import { FaLinkedin, FaGithub, FaEnvelope, FaVideo } from 'react-icons/fa';
-import { SiSubstack } from 'react-icons/si';
+import React from 'react';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import { resumeData } from '../data';
-import profileImg from '../assets/profile.jpg';
-import FadeInSection from './FadeInSection';
-import VisitorCounter from './VisitorCounter';
+const profileImg = '/profile.jpg';
+import deakinLogo from '../assets/deakin-logo.png';
+import cpentBadge from '../assets/cpent-badge.png';
+import securityPlusBadge from '../assets/security-plus-badge.png';
+import awsBadge from '../assets/aws-solutions-architect-associate-badge.png';
+import oracleBadge from '../assets/oracle-ai-badge.png';
+
+const EmailIcon = () => (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="mail-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#6ec1ff" />
+                <stop offset="1" stopColor="#1e8cff" />
+            </linearGradient>
+        </defs>
+        <rect x="2" y="5" width="20" height="14" rx="2" fill="url(#mail-grad)" />
+        <path d="M3 7.5 12 13l9-5.5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round" />
+    </svg>
+);
+
+const SubstackIcon = () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+        <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" fill="#d6771a" />
+    </svg>
+);
 
 const Hero = () => {
-    const handleMagneticObj = (e) => {
-        if (window.matchMedia("(pointer: coarse)").matches) return; // Disable on mobile
-        const btn = e.currentTarget;
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
-    };
+    const interests = [
+        'AI Security & LLM Safety',
+        'Penetration Testing, Red Teaming & Offensive Security (incl. CTF)',
+        'Security Automation & Threat Detection'
+    ];
 
-    const resetMagneticObj = (e) => {
-        e.currentTarget.style.transform = 'translate(0px, 0px)';
-    };
+    const certifications = [
+        { src: cpentBadge, alt: 'EC-Council C|PENT badge', title: 'Certified Penetration Testing Professional (C|PENT) v200', caption: 'EC-Council C|PENT' },
+        { src: securityPlusBadge, alt: 'CompTIA Security+ badge', title: 'CompTIA Security+ (SY0-701)', caption: 'CompTIA Security+' },
+        { src: awsBadge, alt: 'AWS Certified Solutions Architect - Associate badge', title: 'AWS Certified Solutions Architect - Associate', caption: 'AWS Solutions Architect' },
+        { src: oracleBadge, alt: 'Oracle Cloud Infrastructure AI Foundations Associate badge', title: 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate', caption: 'Oracle AI Foundations' },
+    ];
+
+    const affiliations = [
+        { src: deakinLogo, alt: 'Deakin University logo', title: 'Deakin University', href: 'https://experts.deakin.edu.au/74506-harsh-kanojia' },
+    ];
+
+    const profileLinks = [
+        { label: 'Email', href: `mailto:${resumeData.contact.email}`, icon: <EmailIcon /> },
+        { label: 'Resume', href: resumeData.contact.cv, external: true, icon: <span className="cv-icon-text">CV</span> },
+        { label: 'LinkedIn', href: `https://linkedin.com/in/${resumeData.contact.linkedin}`, external: true, icon: <FaLinkedinIn size={20} color="#0a66c2" /> },
+        { label: 'GitHub', href: `https://github.com/${resumeData.contact.github}`, external: true, icon: <FaGithub size={21} color="#1f6fbd" /> },
+        { label: 'Substack', href: `https://${resumeData.contact.substack}.substack.com/`, external: true, icon: <SubstackIcon /> },
+    ];
 
     return (
-        <section id="hero" className="hero-section">
-            <FadeInSection delay="200ms">
-                <div className="profile-container" itemScope itemType="https://schema.org/Person">
-                    <img
-                        src={profileImg}
-                        alt="Harsh Kanojia - Cyber Security Researcher and Malware Analyst"
-                        className="profile-img"
-                        itemProp="image"
-                        width="220"
-                        height="220"
-                        loading="eager"
-                        fetchPriority="high"
-                    />
-                </div>
+        <section id="about" className="intro-section">
+            <header className="intro-header">
+                <h1 className="intro-name">{resumeData.name}</h1>
+            </header>
 
-                <div className="hero-content">
-                    <h1 className="hero-title">
-                        HI, I'M {resumeData.name.toUpperCase()}
-                    </h1>
-                    <p className="hero-desc">
-                        {resumeData.role}
+            <div className="about-grid">
+                <div className="about-main">
+                    <h2 className="section-title">About Me</h2>
+                    <p className="about-lead">{resumeData.summary}</p>
+
+                    <p className="about-note">
+                        Currently pursuing a Master of Cyber Security at{' '}
+                        <a className="inline-link" href="https://experts.deakin.edu.au/74506-harsh-kanojia" target="_blank" rel="noopener noreferrer">Deakin University</a> (WAM: 80%),
+                        with a BCA in Cyber Security from JIMS Engineering Management Technical Campus (CGPA: 8.2).
                     </p>
-                    <p className="hero-uni">
-                        <span className="uni-highlight">
-                            Deakin University, India
-                        </span>
+
+                    <p className="about-note">
+                        <strong>I am looking for Research / Applied Scientist internship positions for 2027 in AI Security &amp; LLM Safety, and research roles in AI security and offensive security.</strong>{' '}
+                        Feel free to <a className="inline-link" href={`mailto:${resumeData.contact.email}`}>reach out</a> if you want to discuss security, AI, or building something useful.
                     </p>
-                </div>
-            </FadeInSection>
 
-            <FadeInSection delay="800ms">
-                <div className="hero-actions">
-                    <a href="#projects" className="hero-btn" onMouseMove={handleMagneticObj} onMouseLeave={resetMagneticObj}>
-                        VIEW WORK
-                    </a>
-
-                    <a href={`https://topmate.io/${resumeData.contact.topmate}`} target="_blank" rel="noopener noreferrer" className="hero-btn" onMouseMove={handleMagneticObj} onMouseLeave={resetMagneticObj}>
-                        BOOK A 1:1 CALL
-                    </a>
-
-                    <a href={resumeData.contact.cv} target="_blank" rel="noreferrer" className="hero-btn" onMouseMove={handleMagneticObj} onMouseLeave={resetMagneticObj}>
-                        RESUME
-                    </a>
-                </div>
-
-                <div className="connect-section">
-                    <p className="connect-text">
-                        Connect With Me
-                    </p>
-                    <div className="connect-icons">
-                        <a href={`https://linkedin.com/in/${resumeData.contact.linkedin}`} target="_blank" rel="noopener noreferrer"
-                            className="connect-icon" aria-label="LinkedIn Profile" onMouseMove={handleMagneticObj} onMouseLeave={resetMagneticObj}>
-                            <FaLinkedin />
-                        </a>
-                        <a href={`https://github.com/${resumeData.contact.github}`} target="_blank" rel="noopener noreferrer"
-                            className="connect-icon" aria-label="GitHub Profile" onMouseMove={handleMagneticObj} onMouseLeave={resetMagneticObj}>
-                            <FaGithub />
-                        </a>
-                        <a href={`mailto:${resumeData.contact.email}`}
-                            className="connect-icon" aria-label="Send Email" onMouseMove={handleMagneticObj} onMouseLeave={resetMagneticObj}>
-                            <FaEnvelope />
-                        </a>
-                        <a href={`https://topmate.io/${resumeData.contact.topmate}`} target="_blank" rel="noopener noreferrer"
-                            className="connect-icon" aria-label="Topmate 1:1 Call" onMouseMove={handleMagneticObj} onMouseLeave={resetMagneticObj}>
-                            <FaVideo />
-                        </a>
-                        <a href={`https://${resumeData.contact.substack}.substack.com/`} target="_blank" rel="noopener noreferrer"
-                            className="connect-icon" aria-label="Substack Newsletter" onMouseMove={handleMagneticObj} onMouseLeave={resetMagneticObj}>
-                            <SiSubstack />
-                        </a>
+                    <div className="about-cta-row">
+                        <a className="text-button" href={resumeData.contact.cv} target="_blank" rel="noreferrer">Resume</a>
+                        <a className="text-button" href={`https://topmate.io/${resumeData.contact.topmate}`} target="_blank" rel="noopener noreferrer">Book a 1:1 Call</a>
+                        <a className="text-button" href="#projects">View Projects</a>
                     </div>
                 </div>
 
-                <div style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'center' }}>
-                    <VisitorCounter />
-                </div>
-            </FadeInSection>
+                <aside className="about-side">
+                    <div className="portrait-wrap">
+                        <img
+                            src={profileImg}
+                            alt="Harsh Kanojia"
+                            className="portrait-img"
+                            width="320"
+                            height="400"
+                            loading="eager"
+                            fetchPriority="high"
+                        />
+                    </div>
+
+                    <div className="profile-icon-links" aria-label="Profile links">
+                        {profileLinks.map((link) => (
+                            <a
+                                key={link.label}
+                                href={link.href}
+                                className="profile-icon-link"
+                                title={link.label}
+                                aria-label={link.label}
+                                {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                            >
+                                {link.icon}
+                            </a>
+                        ))}
+                    </div>
+
+                    <div className="side-box">
+                        <h3 className="side-label">Areas of Interest</h3>
+                        <p className="interest-text">{interests.join(' · ')}</p>
+                    </div>
+
+                    <div className="side-box">
+                        <h3 className="side-label">Certifications</h3>
+                        <div className="certification-logos">
+                            {certifications.map((cert) => (
+                                <a key={cert.title} href="#certifications" className="certification-logo-link" title={cert.title} aria-label={cert.title}>
+                                    <img src={cert.src} alt={cert.alt} />
+                                    <span className="cert-caption">{cert.caption}</span>
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="side-box">
+                        <h3 className="side-label">Affiliations</h3>
+                        <div className="affiliation-logos">
+                            {affiliations.map((aff) => (
+                                <a key={aff.title} href={aff.href} target="_blank" rel="noopener noreferrer" className="affiliation-logo-link" title={aff.title} aria-label={aff.title}>
+                                    <img src={aff.src} alt={aff.alt} />
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+                </aside>
+            </div>
         </section>
     );
 };

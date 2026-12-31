@@ -129,7 +129,7 @@ harsh-hak.github.io/
 - **GitHub**: [github.com/harsh-hak](https://github.com/harsh-hak)
 - **Substack**: [harshkanojia.substack.com](https://harshkanojia.substack.com/)
 - **Topmate**: [topmate.io/harsh_cyber](https://topmate.io/harsh_cyber)
-- **Email**: [harsh.cyber@outlook.com](mailto:harsh.cyber@outlook.com)
+- **Email**: [harshk.cyber@gmail.com](mailto:harshk.cyber@gmail.com)
 
 ---
 

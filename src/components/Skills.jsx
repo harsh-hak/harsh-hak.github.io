@@ -7,7 +7,7 @@ const Skills = () => {
     return (
         <section id="skills" className="container skills-container">
             <h2 className="section-title">
-                <span style={{ color: 'var(--primary)' }}>&gt;</span> SKILLS_MATRIX
+                SKILLS
             </h2>
 
             {/* Desktop View */}
@@ -29,7 +29,7 @@ const Skills = () => {
                     aria-expanded={isOpen}
                 >
                     <span className="trigger-text">
-                        {isOpen ? '> HIDE_SKILLSET' : '> KNOW_MY_SKILLSET'}
+                        {isOpen ? 'HIDE_SKILLSET' : 'KNOW_MY_SKILLSET'}
                     </span>
                     <span className="trigger-arrow">{isOpen ? '▲' : '▼'}</span>
                 </button>

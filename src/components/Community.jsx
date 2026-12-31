@@ -13,15 +13,11 @@ const Community = () => {
     return (
         <section id="community" className="container community-container">
             <FadeInSection>
-                <h2 className="section-title">
-                    <span style={{ color: 'var(--primary)' }}>//</span> COMMUNITY
-                </h2>
-
                 {/* Founder Header */}
                 <div className="community-founder-header">
                     <div className="community-founder-meta">
-                        <span className="community-founder-badge">⚡ FOUNDER</span>
                         <h3 className="community-org-name">CYBER SPHERE</h3>
+                        <p className="community-founder-badge" style={{ marginTop: '0.25rem' }}>COMMUNITY</p>
                         <p className="community-tagline">
                             An open collective for hackers, researchers, and defenders.
                             No corporate agenda. Just pure security research and knowledge sharing.
@@ -47,7 +43,7 @@ const Community = () => {
                         rel="noreferrer"
                         className="community-join-btn"
                     >
-                        ⚡ JOIN COMMUNITY
+                        JOIN COMMUNITY
                     </a>
                     <a
                         href={`https://${resumeData.contact.substack}.substack.com/`}

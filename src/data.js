@@ -4,7 +4,7 @@ export const resumeData = {
   contact: {
     linkedin: "harsh-kanojia369",
     github: "harsh-hak",
-    email: "harsh.cyber@outlook.com",
+    email: "harshk.cyber@gmail.com",
     phone: "+91 8700158124",
     cv: "https://drive.google.com/file/d/1542Wd5v1A8eR68wXLL1UuNP7fXiFRkyK/view?usp=sharing",
     topmate: "harsh_cyber",
@@ -13,32 +13,42 @@ export const resumeData = {
   summary: "Results-driven Cyber Security Researcher and AI Security Enthusiast with hands-on experience in penetration testing, security automation, and AI-driven cybersecurity solutions. Experienced in developing and evaluating Large Language Models (LLMs) and Small Language Models (SLMs) for cybersecurity applications, including intelligent security automation and AI-assisted threat analysis. Skilled in vulnerability assessment, SOC operations, secure system design, and Python development, with a strong passion for offensive security, cybersecurity research, and building practical AI-powered defense solutions.",
   experience: [
     {
-      role: "Research Assistant",
-      company: "Deakin University, GIFT Campus",
-      location: "GIFT City, Gandhinagar, India",
-      duration: "Oct 2026 - Present",
+      role: "Research Assistant – AI in Education & AI Safety",
+      company: "Deakin University, GIFT City Campus",
+      location: "India",
+      duration: "October 2026 - December 2026",
       mentor: "Professor Hridoy Sankar Dutta",
       mentorLink: "https://hridaydutta123.github.io/",
       description: [
-        "Working as a Research Assistant under the mentorship of [Professor Hridoy Sankar Dutta](https://hridaydutta123.github.io/).",
+        "Working as a Research Assistant at [Deakin University](https://experts.deakin.edu.au/74506-harsh-kanojia) under the mentorship of [Professor Hridoy Sankar Dutta](https://hridaydutta123.github.io/).",
         "Conducting research on Small Language Model (SLM) security and AI security, analyzing vulnerabilities and developing defense mechanisms."
       ]
     },
     {
+      role: "Industry Project - SOC Monitoring & Incident Response Platform (Local LLM / AI Integration)",
+      company: "Decimal Point Analytics Pvt. Ltd.",
+      location: "India",
+      duration: "Apr 14, 2026 - Jun 14, 2026",
+      description: [
+        "Built a SOC monitoring & incident-response platform with Decimal Point Analytics - centralizing multi-source alerts/logs for analysis, investigation and response.",
+        "Integrated local LLMs for alert enrichment, investigation summaries and false-positive reduction, with log normalization, detection engineering and triage workflows."
+      ]
+    },
+    {
       role: "Junior Cybersecurity Lead",
-      company: "Gopher Industry",
-      location: "Remote, Australia",
-      duration: "Nov 2025 - Present",
+      company: "Gopher Industries",
+      location: "Australia (Remote)",
+      duration: "Nov 2025 - Feb 2026",
       description: [
         "Led vulnerability identification in infrastructure and applications using Nmap, Nessus, and Burp Suite, reducing exploitable weaknesses by 25%.",
         "Managed end-to-end incident response by validating SIEM alerts and mapping adversary behavior to MITRE ATT&CK framework."
       ]
     },
     {
-      role: "Cyber Security Analyst",
+      role: "Cybersecurity Analyst",
       company: "BCA Labs",
       location: "Delhi, India",
-      duration: "Jan 2025 - Present",
+      duration: "Jan 2025 - Jul 2025",
       description: [
         "Performed web application penetration testing using Burp Suite and OWASP methodologies.",
         "Identified high-risk vulnerabilities (SQLi, XSS, IDOR), reducing attack surface by 40%.",
@@ -51,7 +61,10 @@ export const resumeData = {
     {
       title: "Sentry-AI",
       tech: "Wazuh SIEM, Ollama (Llama 3/Qwen), ChromaDB (RAG), Python",
-      description: "An intelligent, offline cybersecurity copilot that integrates seamlessly with Wazuh SIEM. It ingests, normalizes, and analyzes security telemetry using local LLMs to eliminate alert fatigue, map threats to the MITRE ATT&CK framework, calculate dynamic risk scores, correlate temporal alerts, and generate reports.",
+      points: [
+        "Offline Wazuh SIEM copilot using local LLMs (Ollama) to ingest, normalize and analyze telemetry, eliminating alert fatigue.",
+        "MITRE ATT&CK mapping, dynamic risk scoring, temporal alert correlation, RAG threat-intel chat (ChromaDB) and PDF/DOCX reporting."
+      ],
       features: [
         "Log Normalization Pipeline: Ingests and standardizes raw security events (Windows Event Logs, Linux Syslogs, Suricata, Sysmon, etc.) into a unified schema in real-time.",
         "Local Explainable AI Analysis: Evaluates logs using local Ollama models (e.g. Llama 3, Qwen) for threat analysis, providing human-readable explanations. Includes an automatic offline fallback simulator.",
@@ -68,7 +81,10 @@ export const resumeData = {
     {
       title: "ShadowScan",
       tech: "Asyncio, Python, OSI L4-L7, Recon Ops",
-      description: "Advanced asynchronous reconnaissance engine architected for deep infrastructure auditing. Automates multi-vector service discovery and risk flagging across complex network topologies with high-concurrency scanning.",
+      points: [
+        "Asyncio-based, high-concurrency reconnaissance engine for deep infrastructure auditing across OSI L4-L7.",
+        "Automates multi-vector service discovery and flags vulnerable services and configuration flaws in complex topologies."
+      ],
       features: [
         "Asynchronous Architecture: High-concurrency network scanning utilizing Python's Asyncio library.",
         "Service Discovery: Automates service detection and protocol identification across OSI L4-L7 layers.",
@@ -80,7 +96,10 @@ export const resumeData = {
     {
       title: "Malware Analyzer X",
       tech: "Python, YARA, Heuristic Analysis, ELF Forensics",
-      description: "Static forensics platform for automated Linux threat detection. Integrates YARA signature matching, entropy heuristic analysis, and VirusTotal intelligence to generate comprehensive behavioral scoring for ELF binaries.",
+      points: [
+        "Static Linux ELF forensics combining YARA signature matching, entropy/header heuristics and VirusTotal intelligence.",
+        "Generates comprehensive behavioral threat scoring and reports for ELF binaries."
+      ],
       features: [
         "Signature Matching: Direct integration with custom and community YARA rules for precise signature detection.",
         "Heuristic Scoring: Computes threat scores using entropy checks and header forensics for ELF binaries.",
@@ -92,16 +111,24 @@ export const resumeData = {
   ],
   education: [
     {
-      degree: "Master of Cyber Security",
       institution: "Deakin University",
-      notes: "WAM: 80%",
-      year: "2025 - Present"
+      location: "Gujarat, India",
+      degree: "Master of Cyber Security - Professional (WAM: 80%)",
+      duration: "Jul 2025 - Present",
+      points: [
+        "Led a research & technology club during the program, alongside guided research in AI & SLM security as a Research Assistant at the GIFT Campus.",
+        "High Distinction (HD) achiever throughout the course, maintaining an overall WAM of 80% across the program subjects."
+      ]
     },
     {
-      degree: "Bachelor in Computer Applications (Cyber Security)",
       institution: "JIMS Engineering Management Technical Campus",
-      notes: "CGPA: 8.2",
-      year: "2022 - 2025"
+      location: "Greater Noida, India",
+      degree: "Bachelor of Computer Applications - Cyber Security (CGPA: 8.2/10)",
+      duration: "Jul 2022 - Jun 2025",
+      points: [
+        "Subject topper in BCA (Cyber Security) with CGPA 8.2/10, JIMS Engineering Management Technical Campus, Greater Noida.",
+        "Poster Presenter at INDIACom 2025 ([A Python-Based Network Vulnerability Scanner Tool for Enhanced Cybersecurity](https://ieeexplore.ieee.org/abstract/document/11115758)) & AIMT poster, Greater Noida (2024)."
+      ]
     }
   ],
   skills: [
@@ -112,15 +139,12 @@ export const resumeData = {
     "Git", "YARA", "VirusTotal API", "AWS IAM",
     "Docker", "Privilege Escalation", "Red Teaming"
   ],
-  publications: [
-    {
-      title: "A Python-Based Network Vulnerability Scanner Tool for Enhanced Cybersecurity",
-      publisher: "IEEE",
-      link: "https://ieeexplore.ieee.org/abstract/document/11115758",
-      year: "2025"
-    }
-  ],
   certifications: [
+    {
+      title: "Certified Penetration Testing Professional (C|PENT) v200",
+      issuer: "EC-Council",
+      date: "September 2026"
+    },
     {
       title: "CompTIA Security+ (SY0-701)",
       issuer: "CompTIA",

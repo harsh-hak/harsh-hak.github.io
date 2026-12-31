@@ -8,7 +8,7 @@ const ResearchPublications = () => {
         <section id="research" className="container publications-container">
             <FadeInSection>
                 <h2 className="section-title">
-                    <span style={{ color: 'var(--primary)' }}>//</span> RESEARCH & PUBLICATIONS
+                    RESEARCH & PUBLICATIONS
                 </h2>
 
                 <div className="publications-grid">
@@ -22,7 +22,7 @@ const ResearchPublications = () => {
                                 {item.type === 'PAPER' && item.conference && (
                                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', lineHeight: '1.5', margin: '15px 0', color: 'var(--text-secondary)' }}>
                                         <div style={{ marginBottom: '8px', color: 'var(--text)' }}>
-                                            <span style={{ color: 'var(--primary)' }}>[!]</span> Poster Presenter — INDIACom {item.year}
+                                            <span style={{ color: 'var(--primary)' }}>[!]</span> Research Paper Presented — INDIACom {item.year}
                                         </div>
                                         <div>
                                             <span style={{ color: 'var(--primary)' }}>[~]</span> Conference: {item.conference}
@@ -33,7 +33,7 @@ const ResearchPublications = () => {
                                 {item.type === 'POSTER_PRESENTATION' && (
                                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', lineHeight: '1.5', margin: '15px 0', color: 'var(--text-secondary)' }}>
                                         <div style={{ marginBottom: '8px', color: 'var(--text)' }}>
-                                            <span style={{ color: 'var(--primary)' }}>[!]</span> Presenter at Army Institute of Management &amp; Technology (AIMT), Greater Noida
+                                            <span style={{ color: 'var(--primary)' }}>[!]</span> Poster Presented at Army Institute of Management &amp; Technology (AIMT), Greater Noida
                                         </div>
                                         <div>
                                             <span style={{ color: 'var(--primary)' }}>[~]</span> Conference: {item.conference}

@@ -17,7 +17,7 @@ const Projects = () => {
         <section id="projects" className="container projects-container">
             <FadeInSection>
                 <h2 className="section-title">
-                    <span style={{ color: 'var(--primary)' }}>//</span> PROJECTS
+                    PROJECTS
                 </h2>
 
                 <div className="projects-grid" itemScope itemType="https://schema.org/ItemList">
@@ -32,9 +32,11 @@ const Projects = () => {
                                     {proj.tech}
                                 </div>
                                 <h3 itemProp="name" style={{ display: 'none' }}>{proj.title}</h3>
-                                <p className="project-desc" itemProp="description">
-                                    {proj.description}
-                                </p>
+                                <ul className="project-points" itemProp="description">
+                                    {(proj.points || []).map((point, pIdx) => (
+                                        <li key={pIdx}>{point}</li>
+                                    ))}
+                                </ul>
 
                                 {proj.features && (
                                     <div style={{ marginTop: '1rem' }}>
@@ -44,7 +46,7 @@ const Projects = () => {
                                             style={{ margin: 0 }}
                                             aria-expanded={!!expandedProjects[idx]}
                                         >
-                                            <span style={{ color: '#888' }}>$</span> {expandedProjects[idx] ? 'clear' : 'cat features.txt'}
+                                            <span style={{ color: '#6b7280' }}>$</span> {expandedProjects[idx] ? 'clear' : 'cat features.txt'}
                                         </button>
                                     </div>
                                 )}

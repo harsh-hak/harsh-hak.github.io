@@ -7,7 +7,7 @@ const Contact = () => {
         <section id="contact" className="container contact-section">
             <FadeInSection>
                 <h2 className="section-title">
-                    <span style={{ color: 'var(--primary)' }}>&gt;</span> CONNECT WITH ME
+                    CONNECT WITH ME
                 </h2>
 
                 <p className="contact-desc">

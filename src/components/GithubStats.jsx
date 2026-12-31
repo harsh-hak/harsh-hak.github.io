@@ -1,14 +1,25 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { resumeData } from '../data';
 
 const GithubStats = () => {
     const [ghState, setGhState] = useState({ loading: true, error: false });
-    const [thmState, setThmState] = useState({ loading: true, error: false });
+    const thmBadgeRef = useRef(null);
+
+    useEffect(() => {
+        const container = thmBadgeRef.current;
+        if (!container) return;
+        // The TryHackMe badge script (in index.html) document.writes an embed
+        // iframe at the end of <body>; move it into the badge section.
+        const iframe = document.querySelector('iframe[src="https://tryhackme.com/badge/t/bd7eefebfc4f5cf50dd8e33f36a5bcd1366f7570b8394a9caf3eb2895e454c407a87bd5408c336e340b59b1911a4c0ed/embed"]');
+        if (iframe && iframe.parentElement !== container) {
+            container.appendChild(iframe);
+        }
+    }, []);
 
     return (
         <section id="github-stats" className="container gh-stats-container">
             <h2 className="section-title" style={{ marginBottom: '3rem' }}>
-                <span style={{ color: 'var(--primary)' }}>&gt;</span> GITHUB_COMMITS
+                GITHUB_COMMITS
             </h2>
 
             {/* GitHub Graph */}
@@ -19,12 +30,12 @@ const GithubStats = () => {
                     </div>
                 )}
                 {ghState.error && (
-                    <div className="terminal-error" style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)', fontSize: '0.9rem', textAlign: 'center', padding: '20px', border: '1px dashed rgba(245, 51, 44, 0.3)' }}>
+                    <div className="terminal-error" style={{ fontFamily: 'var(--font-mono)', color: '#6b7280', fontSize: '0.9rem', textAlign: 'center', padding: '20px', border: '1px dashed #d1d5db', borderRadius: '8px' }}>
                         [!] OFFLINE: FAILED TO RETRIEVE GITHUB TELEMETRY
                     </div>
                 )}
                 <img
-                    src={`https://ghchart.rshah.org/f5332c/${resumeData.contact.github}`}
+                    src={`https://ghchart.rshah.org/2563eb/${resumeData.contact.github}`}
                     alt="Github Contributions"
                     className="gh-chart-img"
                     style={{ display: ghState.loading || ghState.error ? 'none' : 'block' }}
@@ -39,26 +50,9 @@ const GithubStats = () => {
             </div>
 
             {/* TryHackMe Badge */}
-            <h3 className="gh-label thm">// TRYHACKME_RANK</h3>
+            <h3 className="gh-label thm">TRYHACKME_RANK</h3>
             <div className="thm-badge-container" style={{ position: 'relative', minHeight: '80px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                {thmState.loading && !thmState.error && (
-                    <div className="terminal-placeholder" style={{ fontFamily: 'var(--font-mono)', color: 'var(--secondary)', fontSize: '0.9rem', textAlign: 'center', padding: '20px', border: '1px dashed var(--secondary)', maxWidth: '300px' }}>
-                        [~] RETRIEVING RANK FROM S3.AMAZONAWS.COM...
-                    </div>
-                )}
-                {thmState.error && (
-                    <div className="terminal-error" style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)', fontSize: '0.9rem', textAlign: 'center', padding: '20px', border: '1px dashed rgba(255, 0, 60, 0.3)', maxWidth: '300px' }}>
-                        [!] OFFLINE: FAILED TO RETRIEVE TRYHACKME BADGE
-                    </div>
-                )}
-                <img
-                    src="https://tryhackme-badges.s3.amazonaws.com/iamharshkanojiya.png"
-                    alt="TryHackMe Badge"
-                    className="thm-badge-img"
-                    style={{ display: thmState.loading || thmState.error ? 'none' : 'block', maxWidth: '100%', height: 'auto' }}
-                    onLoad={() => setThmState({ loading: false, error: false })}
-                    onError={() => setThmState({ loading: false, error: true })}
-                />
+                <div ref={thmBadgeRef} className="thm-badge-embed" />
             </div>
         </section>
     );

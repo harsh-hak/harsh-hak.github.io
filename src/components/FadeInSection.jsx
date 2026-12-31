@@ -1,39 +1,18 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React from 'react';
+import { motion } from 'framer-motion';
 
 const FadeInSection = ({ children, delay = '0ms' }) => {
-    const [isVisible, setVisible] = useState(false);
-    const domRef = useRef();
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    setVisible(true);
-                }
-            });
-        });
-
-        const currentElement = domRef.current;
-        if (currentElement) {
-            observer.observe(currentElement);
-        }
-
-        return () => {
-            if (currentElement) {
-                observer.unobserve(currentElement);
-            }
-        };
-    }, []);
-
-    return (
-        <div
-            className={`fade-in-section ${isVisible ? 'is-visible' : ''}`}
-            style={{ transitionDelay: delay }}
-            ref={domRef}
-        >
-            {children}
-        </div>
-    );
+  const delaySec = parseFloat(delay) / 1000 || 0;
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: delaySec }}
+    >
+      {children}
+    </motion.div>
+  );
 };
 
 export default FadeInSection;
