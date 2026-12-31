@@ -75,6 +75,11 @@ const Hero = () => {
                         Feel free to <a className="inline-link" href={`mailto:${resumeData.contact.email}`}>reach out</a> if you want to discuss security, AI, or building something useful.
                     </p>
 
+                    <p className="about-note">
+                        I also compete in CTFs with my team{' '}
+                        <a className="inline-link" href="https://github.com/harsh-hak/ETC-Ethical-Coders" target="_blank" rel="noopener noreferrer">ETC (Ethical Coders)</a>.
+                    </p>
+
                     <div className="about-cta-row">
                         <a className="text-button" href={resumeData.contact.cv} target="_blank" rel="noreferrer">Resume</a>
                         <a className="text-button" href={`https://topmate.io/${resumeData.contact.topmate}`} target="_blank" rel="noopener noreferrer">Book a 1:1 Call</a>

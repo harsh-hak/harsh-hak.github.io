@@ -8,12 +8,6 @@ const Blog = () => {
     const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    const getOptimizedImageUrl = (url) => {
-        if (!url) return '/og-image.jpg';
-        // Optimize sizes to reduce file sizes
-        return url.replace('width=1000', 'width=600');
-    };
-
     const normalizeDevToPost = (post) => ({
         id: `devto-${post.id}`,
         title: post.title,
@@ -117,19 +111,7 @@ const Blog = () => {
                         {posts.map(post => (
                             <article key={post.id} className="blog-card interactive-card" itemProp="blogPost" itemScope itemType="https://schema.org/BlogPosting">
                                 <meta itemProp="mainEntityOfPage" content={post.url} />
-                                <div className="blog-image-wrapper">
-                                    <img
-                                        src={getOptimizedImageUrl(post.image)}
-                                        alt={post.title}
-                                        className="blog-image"
-                                        loading="lazy"
-                                        decoding="async"
-                                        width="640"
-                                        height="360"
-                                        itemProp="image"
-                                    />
-                                    <div className="blog-overlay"></div>
-                                </div>
+
                                 <div className="blog-content">
                                     <h3 className="blog-title" itemProp="headline">{post.title}</h3>
                                     <div className="blog-meta">

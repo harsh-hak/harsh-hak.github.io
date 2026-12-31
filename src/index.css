@@ -205,6 +205,7 @@ a { color: inherit; text-decoration: none; transition: color 0.22s ease, border-
 .community-container { padding-top: 3.5rem; padding-bottom: 4rem; border-top: 1px solid var(--border); }
 .community-founder-header { margin-bottom: 2rem; text-align: center; }
 .community-founder-meta { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+.community-logo { width: 96px; height: 96px; object-fit: contain; display: block; }
 .community-founder-badge { display: inline-block; background: transparent; color: var(--text-secondary); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.68rem; padding: 6px 12px; border-radius: 0; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
 .community-org-name { font-size: clamp(2rem, 5vw, 3.6rem); color: var(--primary); font-weight: 600; letter-spacing: -0.04em; margin: 0; text-transform: uppercase; line-height: 0.95; }
 .community-tagline { color: var(--text-secondary); font-size: 1rem; max-width: 580px; line-height: 1.85; margin: 0 auto; }
@@ -600,7 +601,16 @@ body > iframe[src*="tryhackme.com/badge/"] { visibility: hidden; position: absol
 @media (max-width: 768px) {
   body { font-size: 16px; }
   .page-shell { padding: 84px 16px 28px; }
-  .page-shell .certifications-container { padding-top: 2.2rem; padding-bottom: 1.2rem; }
+  .page-shell .about-container,
+  .page-shell .experience-container,
+  .page-shell .projects-container,
+  .page-shell .publications-container,
+  .page-shell .certifications-container,
+  .page-shell .community-container,
+  .page-shell .blog-container,
+  .page-shell .skills-container,
+  .page-shell .gh-stats-container,
+  .page-shell .contact-section { padding-top: 5rem; padding-bottom: 3.5rem; }
   .section-title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
   .intro-name { font-size: clamp(1.9rem, 9vw, 2.6rem); }
   .terminal-header { padding: 10px 14px; font-size: 0.68rem; }
@@ -626,6 +636,32 @@ body > iframe[src*="tryhackme.com/badge/"] { visibility: hidden; position: absol
   .project-link.demo { margin-right: 0; }
   .skill-badge { padding: 8px 12px; font-size: 0.72rem; }
   .site-footer { padding: 24px 16px 30px; }
+}
+
+/* Justified prose and bullet lists — adapts to screen width */
+.about-lead, .about-note, .about-text, .experience-list-item, .project-points li, .project-features-list li, .blog-desc, .community-tagline, .contact-desc, .pub-title {
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 8 4 4;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.experience-list, .project-points, .project-features-list { list-style-position: outside; }
+@media (max-width: 768px) {
+  .experience-list, .project-points, .project-features-list { padding-left: 1.15rem; }
+  .about-lead, .about-note, .about-text, .experience-list-item, .project-points li, .project-features-list li, .blog-desc, .community-tagline, .contact-desc, .pub-title {
+    letter-spacing: -0.005em;
+    line-height: 1.7;
+  }
+}
+@media (max-width: 420px) {
+  .experience-list, .project-points, .project-features-list { padding-left: 1rem; }
+  .about-lead, .about-note, .about-text, .experience-list-item, .project-points li, .project-features-list li, .blog-desc, .community-tagline, .contact-desc, .pub-title {
+    letter-spacing: -0.01em;
+  }
 }
 
 @media (max-width: 480px) {
